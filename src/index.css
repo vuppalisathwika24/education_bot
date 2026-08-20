@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-noir font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-terracotta/30 text-noir;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-5 sm:px-8 md:px-12 lg:px-20 xl:px-28;
+  }
+
+  .heading-xl {
+    @apply font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light leading-[0.95] tracking-tight;
+  }
+
+  .heading-lg {
+    @apply font-display text-4xl sm:text-5xl md:text-6xl font-light leading-tight;
+  }
+
+  .heading-md {
+    @apply font-display text-3xl sm:text-4xl font-light leading-tight;
+  }
+
+  .label-text {
+    @apply text-xs sm:text-sm uppercase tracking-[0.25em] font-medium text-terracotta;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 bg-noir text-ivory text-sm uppercase tracking-widest font-medium transition-all duration-300 hover:bg-terracotta hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-8 py-3.5 border border-noir/30 text-noir text-sm uppercase tracking-widest font-medium transition-all duration-300 hover:bg-noir hover:text-ivory hover:border-noir;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .image-placeholder {
+    @apply relative overflow-hidden bg-gradient-to-br;
+  }
+
+  .image-placeholder::after {
+    content: '';
+    @apply absolute inset-0 bg-noir/10 transition-opacity duration-500;
+  }
+
+  .group:hover .image-placeholder::after {
+    @apply opacity-0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f3ee;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4704a;
+  border-radius: 3px;
+}
+
+/* Horizontal scroll snap for lookbook */
+.lookbook-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.lookbook-scroll::-webkit-scrollbar {
+  display: none;
+}
